@@ -23,7 +23,7 @@ from deepchecks import SuiteResult
 from typing_extensions import Annotated
 from zenml import get_step_context, step
 
-from utils.tracker_helper import (
+from utils.zenml.tracker_helper import (
     get_current_tracker_run_url,
     get_tracker_name,
     log_text,
@@ -137,7 +137,8 @@ def model_analysis(
                 suite_html = f.read()
         log_text(suite_html, f"{name}.html")
         passed_checks = suite_result.get_passed_checks()
-        failed_checks = suite_result.get_not_passed_checks(fail_if_warning=False)
+        failed_checks = suite_result.get_not_passed_checks(
+            fail_if_warning=False)
         warning_checks = [
             check
             for check in suite_result.get_not_passed_checks(fail_if_warning=True)

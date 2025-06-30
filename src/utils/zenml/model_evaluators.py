@@ -24,8 +24,10 @@ from zenml.integrations.deepchecks.steps import (
     deepchecks_model_validation_check_step,
 )
 
-from steps.data_loaders import DATASET_TARGET_COLUMN_NAME
-from utils.tracker_helper import get_tracker_name, log_metric
+from configs import global_conf
+from utils.zenml.tracker_helper import get_tracker_name, log_metric
+
+DATASET_TARGET_COLUMN_NAME = global_conf.DATASET_TARGET_COLUMN_NAME
 
 
 def score_model(
